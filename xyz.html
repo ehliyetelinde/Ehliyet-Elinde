@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>XYZ PLAYER - TV Eşleştirme & Playlist Yönetimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0a0e17 65%, #05070a 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.4);
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .logo-badge svg {
+      width: 38px;
+      height: 38px;
+      fill: #ffffff;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .cloud-pill {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .cloud-pill-dot {
+      width: 7px;
+      height: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    /* CARD CHASSIS */
+    .card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      margin-bottom: 20px;
+    }
+
+    /* PAIRING INPUTS */
+    .pairing-bar {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: rgba(30, 41, 59, 0.5);
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .form-group input {
+      background: #0f172a;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+
+    .form-group input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .form-group input.code-highlight {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #38bdf8;
+      text-align: center;
+    }
+
+    /* TABS */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    /* FORM SECTIONS */
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    /* PRIMARY BUTTON */
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.35);
+      transition: all 0.2s ease;
+      margin-top: 6px;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+      box-shadow: 0 5px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* REMOTE CONTROL TAB */
+    .remote-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .remote-btn {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .remote-btn:active {
+      background: #2563eb;
+      transform: scale(0.95);
+    }
+
+    /* STATUS MESSAGE */
+    .status-toast {
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      line-height: 1.4;
+    }
+
+    .status-toast.success {
+      display: flex;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+    }
+
+    .status-toast.error {
+      display: flex;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #f87171;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-badge">
+        <svg viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </div>
+      <h1 class="brand-title">XYZ PLAYER</h1>
+      <p class="brand-subtitle">TV Eşleştirme & Playlist Yönetimi</p>
+      <div class="cloud-pill">
+        <span class="cloud-pill-dot"></span>
+        Bulut Eşleştirme Canlı
+      </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card">
+      <!-- Device ID & PIN -->
+      <div class="pairing-bar">
+        <div class="form-group">
+          <label>Cihaz Kodu (ID)</label>
+          <input type="text" id="deviceId" placeholder="XYZ-12345" class="code-highlight" autocomplete="off" autocapitalize="characters">
+        </div>
+        <div class="form-group">
+          <label>TV PIN</label>
+          <input type="text" id="devicePin" placeholder="1234" maxlength="6" class="code-highlight" autocomplete="off">
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('m3u')">
+          📁 M3U Linki
+        </button>
+        <button class="tab-btn" onclick="switchTab('xtream')">
+          ⚡ Xtream API
+        </button>
+        <button class="tab-btn" onclick="switchTab('remote')">
+          🎮 Kumanda
+        </button>
+      </div>
+
+      <!-- Tab 1: M3U -->
+      <div id="tab-m3u" class="tab-content active">
+        <div class="form-group">
+          <label>Çalma Listesi Adı</label>
+          <input type="text" id="m3uName" placeholder="Örn: Evdeki Kanallar">
+        </div>
+        <div class="form-group">
+          <label>M3U / M3U8 Bağlantısı (URL)</label>
+          <input type="url" id="m3uUrl" placeholder="https://domain.com/playlist.m3u" autocomplete="off">
+        </div>
+        <button class="btn-submit" onclick="submitM3U()">
+          <span>📺 Televizyona Gönder</span>
+        </button>
+      </div>
+
+      <!-- Tab 2: Xtream -->
+      <div id="tab-xtream" class="tab-content">
+        <div class="form-group">
+          <label>Çalma Listesi Adı</label>
+          <input type="text" id="xtreamName" placeholder="Örn: Xtream Hesabım">
+        </div>
+        <div class="form-group">
+          <label>Sunucu Adresi (URL)</label>
+          <input type="url" id="xtreamServer" placeholder="http://iptv.server.com:8080" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>Kullanıcı Adı</label>
+          <input type="text" id="xtreamUser" placeholder="kullanici_adiniz" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>Şifre</label>
+          <input type="password" id="xtreamPass" placeholder="••••••••" autocomplete="off">
+        </div>
+        <button class="btn-submit" onclick="submitXtream()">
+          <span>📺 Televizyona Gönder</span>
+        </button>
+      </div>
+
+      <!-- Tab 3: Remote Control -->
+      <div id="tab-remote" class="tab-content">
+        <p style="font-size: 12px; color: #94a3b8; text-align: center; margin-bottom: 6px;">
+          Telefonunuzu uzaktan TV kumandası olarak kullanın.
+        </p>
+        <div class="remote-grid">
+          <button class="remote-btn" onclick="sendRemote('prev_channel')">
+            <span style="font-size: 20px;">⏮️</span>
+            <span>Önceki Kanal</span>
+          </button>
+          <button class="remote-btn" onclick="sendRemote('next_channel')">
+            <span style="font-size: 20px;">⏭️</span>
+            <span>Sonraki Kanal</span>
+          </button>
+          <button class="remote-btn" onclick="sendRemote('drawer')" style="grid-column: span 2;">
+            <span style="font-size: 20px;">📋</span>
+            <span>Kanal Menüsünü / Çekmeceyi Aç</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Toast Status -->
+      <div id="statusToast" class="status-toast"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      XYZ Player yalnızca bir medya oynatıcı aracıdır.<br>
+      Herhangi bir telifli yayın veya içerik barındırmaz.
+    </div>
+  </div>
+
+  <script>
+    // URL parametrelerinden ID ve PIN'i otomatik al (?id=XYZ-12345&pin=1234)
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const pin = params.get('pin');
+      if (id) document.getElementById('deviceId').value = id.toUpperCase();
+      if (pin) document.getElementById('devicePin').value = pin;
+    });
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      
+      if (tab === 'm3u') {
+        document.querySelectorAll('.tab-btn')[0].classList.add('active');
+        document.getElementById('tab-m3u').classList.add('active');
+      } else if (tab === 'xtream') {
+        document.querySelectorAll('.tab-btn')[1].classList.add('active');
+        document.getElementById('tab-xtream').classList.add('active');
+      } else if (tab === 'remote') {
+        document.querySelectorAll('.tab-btn')[2].classList.add('active');
+        document.getElementById('tab-remote').classList.add('active');
+      }
+      hideToast();
+    }
+
+    function showToast(msg, isSuccess) {
+      const toast = document.getElementById('statusToast');
+      toast.className = 'status-toast ' + (isSuccess ? 'success' : 'error');
+      toast.innerHTML = (isSuccess ? '✅ ' : '⚠️ ') + msg;
+      toast.style.display = 'flex';
+    }
+
+    function hideToast() {
+      document.getElementById('statusToast').style.display = 'none';
+    }
+
+    function getCredentials() {
+      const id = document.getElementById('deviceId').value.trim();
+      const pin = document.getElementById('devicePin').value.trim();
+      if (!id) {
+        showToast('Lütfen TV ekranındaki Cihaz Kodu (ID)\'nu giriniz.', false);
+        return null;
+      }
+      if (!pin) {
+        showToast('Lütfen TV ekranındaki 4 haneli PIN kodunu giriniz.', false);
+        return null;
+      }
+      return { id, pin };
+    }
+
+    async function sendToCloud(payload) {
+      const creds = getCredentials();
+      if (!creds) return;
+
+      const topic = 'xyz_' + creds.id.toLowerCase().replace(/[^a-z0-9]/g, '_');
+      payload.pin = creds.pin;
+
+      showToast('Televizyona iletiliyor...', true);
+
+      try {
+        const response = await fetch('https://ntfy.sh/' + topic, {
+          method: 'POST',
+          headers: {
+            'Title': 'XYZ Player Eşleştirme',
+            'Priority': 'urgent'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          showToast('Başarılı! Kanallar televizyona anında aktarıldı.', true);
+        } else {
+          showToast('İletim hatası oluştu, lütfen tekrar deneyin.', false);
+        }
+      } catch (err) {
+        showToast('Bağlantı hatası: ' + err.message, false);
+      }
+    }
+
+    function submitM3U() {
+      const name = document.getElementById('m3uName').value.trim() || 'M3U Kanal Listesi';
+      const url = document.getElementById('m3uUrl').value.trim();
+      if (!url) {
+        showToast('Lütfen geçerli bir M3U / M3U8 bağlantı linki girin.', false);
+        return;
+      }
+      sendToCloud({
+        action: 'add_playlist',
+        type: 'm3u',
+        name: name,
+        url: url
+      });
+    }
+
+    function submitXtream() {
+      const name = document.getElementById('xtreamName').value.trim() || 'Xtream Listesi';
+      const server = document.getElementById('xtreamServer').value.trim();
+      const user = document.getElementById('xtreamUser').value.trim();
+      const pass = document.getElementById('xtreamPass').value.trim();
+
+      if (!server || !user || !pass) {
+        showToast('Lütfen Sunucu, Kullanıcı Adı ve Şifre alanlarının tümünü doldurun.', false);
+        return;
+      }
+
+      sendToCloud({
+        action: 'add_playlist',
+        type: 'xtream',
+        name: name,
+        server: server,
+        user: user,
+        pass: pass
+      });
+    }
+
+    function sendRemote(command) {
+      sendToCloud({
+        action: 'remote_command',
+        command: command
+      });
+    }
+  </script>
+</body>
+</html>
+
