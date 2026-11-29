@@ -1,31 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ehliyetelinde.github.io/Ehliyet-Elinde/</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>2026-11-29</lastmod>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://ehliyetelinde.github.io/Ehliyet-Elinde/app-logo.png</image:loc>
-      <image:title>Ehliyet Elinde</image:title>
-      <image:caption>Ehliyet Elinde - 2026 Ehliyet Sınav Soruları ve Mobil Uygulama Resmi Logosu</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ehliyetelinde.github.io/Ehliyet-Elinde/assets/screen-1.png</image:loc>
-      <image:title>Ehliyet Elinde Çıkmış Sınav Soruları ve Denemeler</image:title>
-      <image:caption>Ehliyet Elinde mobil uygulaması gerçek e-sınav simülasyonu</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ehliyetelinde.github.io/Ehliyet-Elinde/assets/screen-2.png</image:loc>
-      <image:title>Ehliyet Elinde Yeni Nesil Animasyonlu Sınav Soruları</image:title>
-      <image:caption>3D video destekli MEB müfredatı animasyonlu ehliyet soruları</image:caption>
-    </image:image>
   </url>
   <url>
     <loc>https://ehliyetelinde.github.io/Ehliyet-Elinde/app/</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ehliyetelinde.github.io/Ehliyet-Elinde/privacy-policy.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://ehliyetelinde.github.io/Ehliyet-Elinde/terms.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://ehliyetelinde.github.io/Ehliyet-Elinde/delete-account.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>
