@@ -265,3 +265,28 @@ section{padding:34px 0}
 @keyframes pulse{70%{box-shadow:0 0 0 22px rgba(52,152,219,0)}100%{box-shadow:0 0 0 0 rgba(52,152,219,0)}}
 @keyframes blink{50%{opacity:.25}}
 @media(min-width:700px){.vbtn{width:104px;height:104px;margin:-52px 0 0 -52px}.vcta{bottom:22px;font-size:16px}}
+
+.vplay{text-decoration:none}
+.stat b{font-variant-numeric:tabular-nums}
+/* animasyonlar (yalnızca .js ve hareket azaltılmamışsa) */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .stg>*{opacity:0;transform:translateY(22px);transition:opacity .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+.js .stg.in>*{opacity:1;transform:none}
+.js .pod .bar{clip-path:inset(100% 0 0 0);transition:clip-path .9s cubic-bezier(.2,.8,.2,1)}
+.js .pod.in .bar{clip-path:inset(0)}
+.js .pod .p1 .bar{transition-delay:.35s}.js .pod .p2 .bar{transition-delay:.15s}.js .pod .p3 .bar{transition-delay:.05s}
+.js .pod .av{opacity:0;transform:translateY(10px);transition:opacity .5s .5s,transform .5s .5s}
+.js .pod.in .av{opacity:1;transform:none}
+@media(hover:hover){
+  .mod,.feat,.faq details{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+  .mod:hover,.feat:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(0,0,0,.3)}
+  .feat:hover{border-color:rgba(52,152,219,.5)}
+  .js .stg.in>*:hover{transform:translateY(-5px)}
+}
+.pulse{animation:btnpulse 2.6s ease-in-out infinite}
+@keyframes btnpulse{0%,100%{box-shadow:0 10px 24px rgba(52,152,219,.35),0 0 0 0 rgba(52,152,219,.45)}60%{box-shadow:0 10px 24px rgba(52,152,219,.35),0 0 0 12px rgba(52,152,219,0)}}
+.badge{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;background-repeat:no-repeat;background-position:150% 0;animation:shimmer 3s ease-in-out infinite}
+@keyframes shimmer{0%,40%{background-position:150% 0}100%{background-position:-60% 0}}
+@media(min-width:900px){.phone{animation:float 6s ease-in-out infinite}}
+@keyframes float{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-12px)}}

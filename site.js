@@ -7,7 +7,14 @@ if(mb&&ml){mb.addEventListener('click',function(e){e.stopPropagation();var o=ml.
 d.addEventListener('click',function(e){if(!ml.contains(e.target)){ml.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'){ml.classList.remove('open');mb.setAttribute('aria-expanded','false')}})}
 var yp=d.getElementById('ytPlay');
-if(yp)yp.addEventListener('click',function(){var b=yp.parentNode;b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/_UvWSna-Yg4?autoplay=1&rel=0" title="Ehliyet Elinde tanıtım videosu" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'});
+if(yp)yp.addEventListener('click',function(e){e.preventDefault();var b=yp.parentNode;b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/_UvWSna-Yg4?autoplay=1&playsinline=1&rel=0" title="Ehliyet Elinde tanıtım videosu" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'});
+// animasyonlar
+if(root.classList.contains('js')){
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var t=en.target;t.classList.add('in');io.unobserve(t);if(t.hasAttribute('data-count'))count(t)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+d.querySelectorAll('.rv,.stg,.pod,.stat b[data-count]').forEach(function(el){io.observe(el)});
+d.querySelectorAll('.stg').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.transitionDelay=Math.min(i,5)*70+'ms'})});
+function count(el){var to=+el.getAttribute('data-count'),suf=el.getAttribute('data-suffix')||'',t0=null,fmt=new Intl.NumberFormat('tr-TR');
+function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=fmt.format(v)+(p<1?'':suf);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}}
 if(d.querySelector('.hero')){
 var KEY='ee_welcome_seen_v1',seen=false;
 try{seen=!!localStorage.getItem(KEY)}catch(e){}
