@@ -1,0 +1,32 @@
+{
+  "name": "Ehliyet Elinde",
+  "short_name": "Ehliyet Elinde",
+  "description": "Ehliyet sınavına hazırlık: testler, animasyonlu sorular ve daha fazlası.",
+  "lang": "tr",
+  "start_url": "/Ehliyet-Elinde/app/",
+  "scope": "/Ehliyet-Elinde/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    {
+      "src": "/Ehliyet-Elinde/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Ehliyet-Elinde/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Ehliyet-Elinde/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
