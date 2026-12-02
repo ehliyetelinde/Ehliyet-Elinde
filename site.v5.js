@@ -63,7 +63,7 @@ setInterval(function(){if(RM||d.hidden)return;im[cur].classList.remove('on');dt[
 var qb=d.getElementById('qBody');
 if(qb){
 var Q=[
-{q:'Yerleşim yeri içinde, otomobiller için genel azami hız sınırı kaç km/s\'dir?',o:['30','50','70','90'],a:1,e:'Yerleşim yeri içinde otomobiller için genel hız sınırı 50 km/s\'dir.'},
+{q:'Yerleşim yeri içinde, otomobiller için genel azami hız sınırı kaç km/sa\'dir?',o:['30','50','70','90'],a:1,e:'Yerleşim yeri içinde otomobiller için genel hız sınırı 50 km/sa\'dir.'},
 {q:'Siren çalarak ve ışık yakarak yaklaşan bir ambulans gördüğünde ne yapmalısın?',o:['Hızımı artırıp önünden uzaklaşmalıyım','Yol vermeli, gerekirse sağa çekip durmalıyım','Aynı şeritte aynı hızla devam etmeliyim','Dörtlü flaşörü yakıp kavşakta beklemeliyim'],a:1,e:'Geçiş üstünlüğü olan araçlara yol vermek zorunludur; gerekirse sağa yanaşıp durulur.'},
 {q:'Temel yaşam desteğinde kalp masajı ile suni solunum oranı kaçtır?',o:['15 : 1','20 : 2','30 : 2','50 : 5'],a:2,e:'Temel yaşam desteğinde 30 kalp masajı ve 2 suni solunum uygulanır.'}];
 var qi=0,sc=0,L=['A','B','C','D'];
