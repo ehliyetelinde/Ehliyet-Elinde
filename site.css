@@ -290,3 +290,21 @@ section{padding:34px 0}
 @keyframes shimmer{0%,40%{background-position:150% 0}100%{background-position:-60% 0}}
 @media(min-width:900px){.phone{animation:float 6s ease-in-out infinite}}
 @keyframes float{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-12px)}}
+
+/* karusel kontrolleri */
+.car{position:relative}
+.car-ctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:2px}
+.car-btn{width:44px;height:44px;border-radius:50%;background:#181818;border:1px solid #2A2A2A;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .15s,transform .15s,opacity .2s,border-color .15s}
+.car-btn:hover:not(:disabled){background:#242424;border-color:var(--blue)}
+.car-btn:active:not(:disabled){transform:scale(.92)}
+.car-btn:disabled{opacity:.35;cursor:default}
+.car-dots{display:flex;gap:7px;align-items:center}
+.car-dots i{width:7px;height:7px;border-radius:50%;background:#3a3a3a;transition:width .25s,background .25s}
+.car-dots i.on{width:20px;border-radius:99px;background:var(--blue)}
+@media(min-width:900px){
+  .car-btn{position:absolute;top:calc(50% - 40px);box-shadow:0 8px 20px rgba(0,0,0,.45);z-index:2}
+  .car-btn.prev{left:-8px}.car-btn.next{right:-8px}
+  .car-ctl{margin-top:0}
+}
+.shots{scroll-padding:0 16px}.shots .phone-frame{scroll-snap-align:start}
+@media(min-width:900px){.shots{scroll-padding:0}}

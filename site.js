@@ -8,6 +8,25 @@ d.addEventListener('click',function(e){if(!ml.contains(e.target)){ml.classList.r
 d.addEventListener('keydown',function(e){if(e.key==='Escape'){ml.classList.remove('open');mb.setAttribute('aria-expanded','false')}})}
 var yp=d.getElementById('ytPlay');
 if(yp)yp.addEventListener('click',function(e){e.preventDefault();var b=yp.parentNode;b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/_UvWSna-Yg4?autoplay=1&playsinline=1&rel=0" title="Ehliyet Elinde tanıtım videosu" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'});
+
+// ekran görüntüsü karuseli
+var sh=d.querySelector('.shots');
+if(sh&&sh.children.length>1){
+var car=d.createElement('div');car.className='car';sh.parentNode.insertBefore(car,sh);car.appendChild(sh);
+var chev=function(r){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(r?'M9 5l7 7-7 7':'M15 5l-7 7 7 7')+'"/></svg>'};
+var ctl=d.createElement('div');ctl.className='car-ctl';
+ctl.innerHTML='<button type="button" class="car-btn prev" aria-label="Önceki ekran görüntüsü">'+chev(0)+'</button><div class="car-dots" aria-hidden="true"></div><button type="button" class="car-btn next" aria-label="Sonraki ekran görüntüsü">'+chev(1)+'</button>';
+car.appendChild(ctl);
+var pb=ctl.querySelector('.prev'),nb=ctl.querySelector('.next'),dots=ctl.querySelector('.car-dots'),kids=[].slice.call(sh.children);
+kids.forEach(function(){dots.appendChild(d.createElement('i'))});
+var step=function(){return kids[1].offsetLeft-kids[0].offsetLeft};
+var upd=function(){var max=sh.scrollWidth-sh.clientWidth-2;pb.disabled=sh.scrollLeft<=2;nb.disabled=sh.scrollLeft>=max;
+var i=Math.round(sh.scrollLeft/step());if(sh.scrollLeft>=max)i=kids.length-1;[].forEach.call(dots.children,function(x,n){x.className=n===i?'on':''})};
+pb.addEventListener('click',function(){sh.scrollBy({left:-step(),behavior:'smooth'})});
+nb.addEventListener('click',function(){sh.scrollBy({left:step(),behavior:'smooth'})});
+sh.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
+sh.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();nb.click()}else if(e.key==='ArrowLeft'){e.preventDefault();pb.click()}});
+addEventListener('resize',upd);upd()}
 // animasyonlar
 if(root.classList.contains('js')){
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var t=en.target;t.classList.add('in');io.unobserve(t);if(t.hasAttribute('data-count'))count(t)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
