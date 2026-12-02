@@ -6,8 +6,8 @@ var mb=d.getElementById('menuBtn'),ml=d.getElementById('menuList');
 if(mb&&ml){mb.addEventListener('click',function(e){e.stopPropagation();var o=ml.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 d.addEventListener('click',function(e){if(!ml.contains(e.target)){ml.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'){ml.classList.remove('open');mb.setAttribute('aria-expanded','false')}})}
-var yl=d.getElementById('ytLink'),yh=d.getElementById('ytHolder');
-if(yl&&yh)yl.addEventListener('click',function(e){e.preventDefault();yh.hidden=false;yh.innerHTML='<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/_UvWSna-Yg4?autoplay=1&rel=0" title="Ehliyet Elinde tanıtım videosu" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';yl.hidden=true});
+var yp=d.getElementById('ytPlay');
+if(yp)yp.addEventListener('click',function(){var b=yp.parentNode;b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/_UvWSna-Yg4?autoplay=1&rel=0" title="Ehliyet Elinde tanıtım videosu" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'});
 if(d.querySelector('.hero')){
 var KEY='ee_welcome_seen_v1',seen=false;
 try{seen=!!localStorage.getItem(KEY)}catch(e){}
