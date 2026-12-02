@@ -525,3 +525,4 @@ section[id]{scroll-margin-top:64px}
   .step p{margin-top:2px}
 }
 @media(max-width:899px){.stage{max-width:360px;margin-left:auto;margin-right:auto}}
+[data-a2hs][hidden]{display:none!important}
